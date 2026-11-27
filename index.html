@@ -4,6 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#161310">
+<script>
+/* Table cards printed before 19 Nov 2026 carry a QR that opens monmoneer.github.io/burger-hunch-menu.
+   Forward those guests to the main address. If the main address does not answer within 3 s,
+   do nothing: the menu on this page keeps working as the backup. Runs only on the GitHub address. */
+(function(){
+  if(location.hostname!=="monmoneer.github.io"||!window.fetch)return;
+  var main="https://burgerhunchxmolt.ae/menu/",intime=true;
+  setTimeout(function(){intime=false},3000);
+  fetch(main,{method:"HEAD",mode:"no-cors",cache:"no-store"})
+    .then(function(){if(intime)location.replace(main+location.search+location.hash)})
+    .catch(function(){});
+})();
+</script>
 <title>Burger Hunch × MOLT Menu</title>
 <script>document.documentElement.classList.add("js")</script>
 <link rel="preload" href="assets/fonts/barlow-condensed-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
