@@ -30,3 +30,7 @@ Browsing-only menu for guests at the table, on a tablet or by QR. The waiter tak
 - Burger Hunch items use the Burger Hunch 23-photo set.
 - Higgsfield (GPT Image 2.6) generated photos in the same slate style: Flat Tasty Burger Chicken (edited from the beef photo), Water, Sparkling Water, the soft-drink bottle line-up and the three add-on icons. The originals are in `higgsfield/`. Replace them with real photos when available.
 - The hero uses a background-removed cut-out of the stamp-free Sao Paulo next to the Smokey Burger halves. The sauce cups are background-removed cut-outs of the menu photos.
+
+## Liwa food truck menu
+
+`liwa/` is a separate, self-contained page for the Burger Hunch food truck in Liwa (Burger Hunch items only, Dubai prices), with a card that points guests to the Jumeirah restaurant. It is published at https://burgerhunchxmolt.ae/liwa/ and built from the main menu by `liwa_build.py` (kept outside the repo).
