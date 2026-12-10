@@ -53,7 +53,7 @@ body::after{content:"";position:fixed;left:-20%;right:-20%;bottom:-38vh;height:7
 header{text-align:center;padding:26px 0 26px}
 .lockup{display:block;width:min(78%,300px);height:auto;margin:0 auto}
 .lockup svg{display:block;width:100%;height:auto}
-.intro{margin-top:18px;color:var(--soft);font-size:14px;max-width:34ch;margin-inline:auto}
+.intro{margin-top:18px;color:var(--soft);font-size:14px;max-width:36ch;margin-inline:auto}
 .hours{display:inline-flex;align-items:center;gap:8px;margin-top:12px;font-size:13px;color:var(--cream)}
 .hours i{width:7px;height:7px;border-radius:50%;background:var(--ember);box-shadow:0 0 10px var(--ember)}
 
@@ -93,6 +93,20 @@ nav{display:flex;flex-direction:column;gap:12px}
 .link.liwa .stripes{position:absolute;inset-inline-end:-10px;top:-6px;width:64px;height:calc(100% + 12px);color:var(--liwa-ink);opacity:.9;pointer-events:none}
 [dir=rtl] .link.liwa .stripes{transform:scaleX(-1)}
 .link.liwa > span:not(.ic){position:relative;padding-inline-end:44px}
+
+.now{display:flex;flex-direction:column;margin-bottom:22px}
+.now:has(#liwa[hidden]){display:none}
+.sig{margin:0 -20px 22px}
+.sig h2{padding:0 20px;margin-bottom:10px;font:800 22px/1 var(--display);color:var(--cream)}
+[dir=rtl] .sig h2{font:600 17px/1.3 var(--text)}
+.strip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:20px;padding:2px 20px 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.strip::-webkit-scrollbar{display:none}
+.dish{flex:0 0 152px;scroll-snap-align:start;text-decoration:none;color:var(--cream)}
+.dish img{display:block;width:152px;height:152px;border-radius:16px;object-fit:cover;background:var(--panel);border:1px solid var(--line)}
+.dish b{display:block;margin-top:8px;font:800 20px/1.05 var(--display)}
+[dir=rtl] .dish b{font:600 15px/1.3 var(--text)}
+.dish span{display:block;margin-top:2px;font-size:12px;line-height:1.4;color:var(--soft)}
+.dish:hover img{border-color:rgba(255,138,61,.6)}
 
 .sign{margin-top:auto;padding-top:46px;text-align:center;font:800 clamp(64px,22vw,104px)/.82 var(--display);
   text-transform:uppercase;letter-spacing:-.5px;color:transparent;-webkit-text-stroke:1.4px rgba(255,138,61,.55);user-select:none}
@@ -158,38 +172,54 @@ footer{margin-top:18px;text-align:center;font-size:12px;color:var(--soft)}
 <use data-text="R" xlink:href="#font_1_51" transform="matrix(32,0,0,-32,700.912,1066)" fill="#ffffff"/>
 </svg>
 </g></svg></h1>
-    <p class="intro" data-t="intro">Wood-fired burgers and smoky Latin sandwiches in Jumeirah, Dubai.</p>
+    <p class="intro" data-t="intro">Hunch’s wood-fired burgers and MOLT’s smoky Latin sandwiches. Two signatures under one roof in Jumeirah, Dubai.</p>
     <p class="hours"><i aria-hidden="true"></i><span data-t="hours">Open daily from 1 PM</span></p>
   </header>
 
-  <nav aria-label="Links">
+  <div class="now">
     <a class="link liwa rise" id="liwa" href="https://burgerhunchxmolt.ae/liwa/" hidden>
       <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.6 2c.6 3.4 4.9 5.6 4.9 11a5.5 5.5 0 0 1-11 0c0-2.8 1.5-4.6 2.6-5.6.1 1.8.9 3 2 3.3-.5-3.3-.3-6.3 1.5-8.7z"/></svg></span>
       <span><span class="t" data-t="liwaT">We're in Liwa</span><span class="s" data-t="liwaS">Food-truck menu, until 2 January</span></span>
       <svg class="stripes" viewBox="0 0 120 100" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M120 0H86C70 22 92 34 72 54 58 68 76 86 64 100h22c10-16-6-30 8-46 18-20-4-32 26-54zM58 0H44C34 16 48 26 36 42c-9 12 2 26-6 40h12c6-12-3-24 6-36 12-16-4-28 10-46z" opacity=".95"/></svg>
     </a>
+  </div>
 
-    <a class="link main rise" href="https://burgerhunchxmolt.ae/menu/" style="--i:1">
+  <section class="sig rise" style="--i:1" aria-labelledby="sigh">
+    <h2 id="sigh" data-t="sigH">What people come for</h2>
+    <div class="strip">
+      <a class="dish" href="https://burgerhunchxmolt.ae/menu/"><img src="https://burgerhunchxmolt.ae/menu/assets/photos/smokey-beef.webp" alt="" width="152" height="152" loading="lazy" decoding="async"><b data-t="sbT">Smokey Burger Beef</b><span data-t="sbS">Our best seller. Black Angus over a wood fire.</span></a>
+      <a class="dish" href="https://burgerhunchxmolt.ae/menu/"><img src="https://burgerhunchxmolt.ae/menu/assets/photos/tiger-strike.webp" alt="" width="152" height="152" loading="lazy" decoding="async"><b data-t="tsT">Tiger Strike</b><span data-t="tsS">New. Cooked in our Josper charcoal oven.</span></a>
+      <a class="dish" href="https://burgerhunchxmolt.ae/menu/"><img src="https://burgerhunchxmolt.ae/menu/assets/photos/latino-burger.webp" alt="" width="152" height="152" loading="lazy" decoding="async"><b data-t="lbT">Latino Burger</b><span data-t="lbS">Josper beef with MOLT sauce.</span></a>
+      <a class="dish" href="https://burgerhunchxmolt.ae/menu/"><img src="https://burgerhunchxmolt.ae/menu/assets/photos/sao-paulo.webp" alt="" width="152" height="152" loading="lazy" decoding="async"><b data-t="spT">São Paulo</b><span data-t="spS">MOLT’s grilled chicken roll.</span></a>
+    </div>
+  </section>
+
+  <nav aria-label="Links">
+
+
+    <a class="link main rise" href="https://burgerhunchxmolt.ae/menu/" style="--i:2">
       <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 6h14M5 12h14M5 18h9"/></svg></span>
       <span><span class="t" data-t="menuT">Menu</span><span class="s" data-t="menuS">Burgers, sandwiches, sides and drinks</span></span>
     </a>
 
-    <a class="link rise" href="https://www.google.com/maps/search/?api=1&amp;query=Burger%20Hunch%20MOLT%20Jumeirah&amp;query_place_id=ChIJTQLiIDdrXz4R2vY5kYeMuYE" target="_blank" rel="noopener" style="--i:2">
+    <a class="link rise" href="https://www.instagram.com/burgerhunch.x.molt/" target="_blank" rel="noopener" style="--i:3">
+      <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg></span>
+      <span><span class="t" data-t="igT">Follow us on Instagram</span><span class="s"><span data-t="igS">New burgers, offers and the grill, first</span> <bdi dir="ltr">@burgerhunch.x.molt</bdi></span></span>
+    </a>
+
+    <a class="link rise" href="https://www.google.com/maps/search/?api=1&amp;query=Burger%20Hunch%20MOLT%20Jumeirah&amp;query_place_id=ChIJTQLiIDdrXz4R2vY5kYeMuYE" target="_blank" rel="noopener" style="--i:4">
       <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
       <span><span class="t" data-t="mapT">Directions</span><span class="s" data-t="mapS">32 Umm Al Sheif Rd, Umm Suqeim 1</span></span>
     </a>
 
-    <a class="link rise" href="https://www.btaqa.io/join/71a7064c-a305-403d-a138-d4cda2a041b3" target="_blank" rel="noopener" style="--i:3">
+    <a class="link rise" href="https://www.btaqa.io/join/71a7064c-a305-403d-a138-d4cda2a041b3" target="_blank" rel="noopener" style="--i:5">
       <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="8" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="16" cy="12" r="1.6"/></svg></span>
       <span><span class="t" data-t="loyT">Loyalty card</span><span class="s" data-t="loyS">Buy 5 burgers, get 1 free</span></span>
     </a>
 
-    <a class="link rise" href="https://www.instagram.com/burgerhunch.x.molt/" target="_blank" rel="noopener" style="--i:4">
-      <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg></span>
-      <span><span class="t" data-t="igT">Instagram</span><span class="s"><bdi dir="ltr">@burgerhunch.x.molt</bdi></span></span>
-    </a>
 
-    <a class="link rise" href="tel:+97143499614" style="--i:5">
+
+    <a class="link rise" href="tel:+97143499614" style="--i:6">
       <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6.5 3.5h3l1.5 4-2 1.3a11 11 0 0 0 6.2 6.2l1.3-2 4 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.5 5.7a2 2 0 0 1 2-2.2z"/></svg></span>
       <span><span class="t" data-t="callT">Call the restaurant</span><span class="s"><bdi dir="ltr">+971 4 349 9614</bdi></span></span>
     </a>
@@ -202,18 +232,18 @@ footer{margin-top:18px;text-align:center;font-size:12px;color:var(--soft)}
 <script>
 (function(){
   var T={
-    en:{intro:"Wood-fired burgers and smoky Latin sandwiches in Jumeirah, Dubai.",hours:"Open daily from 1 PM",
+    en:{intro:"Hunch’s wood-fired burgers and MOLT’s smoky Latin sandwiches. Two signatures under one roof in Jumeirah, Dubai.",hours:"Open daily from 1 PM",
       liwaT:"We're in Liwa",liwaS:"Food-truck menu, until 2 January",
       menuT:"Menu",menuS:"Burgers, sandwiches, sides and drinks",
       mapT:"Directions",mapS:"32 Umm Al Sheif Rd, Umm Suqeim 1",
       loyT:"Loyalty card",loyS:"Buy 5 burgers, get 1 free",
-      igT:"Instagram",callT:"Call the restaurant",toggle:"عربي",toggleLang:"ar"},
-    ar:{intro:"برجر على الحطب وسندويشات لاتينية مدخّنة في جميرا، دبي.",hours:"مفتوح يومياً من الساعة 1 ظهراً",
+      igT:"Follow us on Instagram",igS:"New burgers, offers and the grill, first",callT:"Call the restaurant",sigH:"What people come for",sbT:"Smokey Burger Beef",sbS:"Our best seller. Black Angus over a wood fire.",tsT:"Tiger Strike",tsS:"New. Cooked in our Josper charcoal oven.",lbT:"Latino Burger",lbS:"Josper beef with MOLT sauce.",spT:"São Paulo",spS:"MOLT’s grilled chicken roll.",toggle:"عربي",toggleLang:"ar"},
+    ar:{intro:"برجر هنش على نار الحطب، وسندويشات مولت اللاتينية المدخّنة. توقيعان تحت سقف واحد في جميرا، دبي.",hours:"مفتوح يومياً من الساعة 1 ظهراً",
       liwaT:"جونا ليوا",liwaS:"منيو عربة برجر هنش، حتى 2 يناير",
       menuT:"المنيو",menuS:"برجر، سندويشات، مقبلات ومشروبات",
       mapT:"الموقع على الخريطة",mapS:"32 شارع أم الشيف، أم سقيم 1",
       loyT:"بطاقة الولاء",loyS:"اشترِ 5 برجر واحصل على 1 مجاناً",
-      igT:"إنستغرام",callT:"اتصل بالمطعم",toggle:"English",toggleLang:"en"}
+      igT:"تابعنا على إنستغرام",igS:"البرجر الجديد والعروض وكواليس الشواية، أول بأول",callT:"اتصل بالمطعم",sigH:"أشهر أطباقنا",sbT:"برجر سموكي لحم",sbS:"الأكثر طلباً. بلاك أنجوس على نار الحطب.",tsT:"تايجر سترايك",tsS:"جديد. مطهو في فرن جوسبر على الفحم.",lbT:"برجر لاتينو",lbS:"لحم جوسبر مع صوص مولت.",spT:"ساو باولو",spS:"رول الدجاج المشوي من مولت.",toggle:"English",toggleLang:"en"}
   };
   var KEY="bhx-links-lang", btn=document.getElementById("lang");
   function get(){try{return localStorage.getItem(KEY)}catch(e){return null}}
