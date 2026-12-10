@@ -34,3 +34,7 @@ Browsing-only menu for guests at the table, on a tablet or by QR. The waiter tak
 ## Liwa food truck menu
 
 `liwa/` is a separate, self-contained page for the Burger Hunch food truck in Liwa (Burger Hunch items only, Dubai prices), with a card that points guests to the Jumeirah restaurant. It is published at https://burgerhunchxmolt.ae/liwa/ and built from the main menu by `liwa_build.py` (kept outside the repo).
+
+## Link page (domain root)
+
+`links/index.html` is a self-contained link page (Linktree style) for https://www.burgerhunchxmolt.ae/ : menu, Liwa truck menu (shown 1 Dec 2026 – 2 Jan 2027 only), Google Maps, Btaqa loyalty card, Instagram and phone. EN/AR with RTL. Fonts and logo are inlined, so the file works on its own. It is built by `build_links.py` (kept outside the repo). The cron deploy does not copy it: it is copied to `public_html/index.html` on cPanel.
