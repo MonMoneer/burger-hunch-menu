@@ -8,7 +8,6 @@
 <meta name="description" content="Burger Hunch food truck menu in Liwa. Burgers grilled over firewood, fries, bites and cold drinks. Visit us all year in Jumeirah, Dubai.">
 <script>document.documentElement.classList.add("js")</script>
 <link rel="preload" href="assets/fonts/rakkas-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/hero/liwa-dunes-720.webp" as="image" media="(max-width:899px)">
 <style>
 /*
 VOICE   Desert night, warm and short. The Burger Hunch truck at the Liwa season, browsed by QR at the window.
@@ -16,7 +15,8 @@ IDEA    "Juna night × dunes": the black-and-beige night of «جونا ليوا�
         carrying the dune photo hero, the product cards and the race-number price plates.
 COLOUR  Night #100C09 dominant, beige #F3DEBF text, sand #B9A185 for quiet text, ember #FF7A1A accent only.
 TYPE    Rakkas for Arabic display, Barlow Semi Condensed 800 for English display, Readex Pro for reading.
-LAYOUT  Home (photo hero, Sadu band, category buttons) → one screen per category (cards, plates, next)
+LAYOUT  Opens straight on Burgers (14 Dec 2026: the home screen with the category buttons was removed);
+        one screen per category with chips on top (cards, plates, next)
         → Jumeirah screen; a dish opens as a sheet. The phone's back button walks back through them.
 */
 @font-face{font-family:"BSC";font-weight:800;font-display:swap;src:url(assets/fonts/barlow-semi-condensed-800.woff2) format("woff2")}
@@ -364,7 +364,7 @@ const ICONS={
   drinks:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l-1.4 14H7.4z"/><path d="M5 7h14M12 7l2-5h3"/></svg>'
 };
 const MAP="https://www.google.com/maps/search/?api=1&query=Burger+Hunch+Jumeirah+Dubai&query_place_id=ChIJTQLiIDdrXz4R2vY5kYeMuYE";
-const VIEWS=["home",...CATS.map(c=>c.id),"dubai"];
+const VIEWS=[...CATS.map(c=>c.id),"dubai"],HOME=VIEWS[0];
 const catOf=id=>CATS.find(c=>c.id===id);
 const itemsOf=id=>ITEMS.map((it,i)=>[it,i]).filter(([it])=>it.c===id);
 
@@ -375,23 +375,13 @@ const bestTag=it=>it.best?`<span class="bestt">${FLAME}${T.best[L]}</span>`:"";
 const card=(it,i,k)=>`<button class="card" type="button" style="--k:${k}" data-item="${i}"><span class="ph"><img src="assets/photos/${it.img}.webp" width="840" height="840" alt="${esc(it.n[L])}"${k>1?' loading="lazy" decoding="async"':""}>${bestTag(it)}</span><span class="nm">${esc(it.n[L])}</span><span class="alt" lang="${L?"en":"ar"}">${esc(alt(it.n))}</span><span class="pl">${plates(it)}</span></button>`;
 const chips=cur=>`<nav class="chips" aria-label="${T.cats[L]}">${CATS.map(c=>`<button class="chip${c.id===cur?" on":""}" type="button" data-go="${c.id}" data-swap="1"${c.id===cur?' aria-current="page"':""}>${esc(c.n[L])}</button>`).join("")}<button class="chip${cur==="dubai"?" on":""}" type="button" data-go="dubai" data-swap="1"${cur==="dubai"?' aria-current="page"':""}>${PIN}${T.jumeirah[L]}</button></nav>`;
 const nextBtn=id=>{
-  const label=id==="home"?T.backMenu[L]:id==="dubai"?T.findUs[L]:`${T.next[L]}: ${catOf(id).n[L]}`;
+  const label=id===HOME?T.backMenu[L]:id==="dubai"?T.findUs[L]:`${T.next[L]}: ${catOf(id).n[L]}`;
   return `<button class="next" type="button" data-go="${id}" data-swap="1"><span>${esc(label)}</span><span class="nx">${ARROW}</span></button>`;
 };
 const foot=()=>`<footer class="foot"><img src="assets/brand/hatab.webp" width="640" height="640" alt="عالحطب يحلى الطلب" loading="lazy"><p>${T.aed[L]}</p></footer>`;
 const sauces=list=>`<section class="sauces" aria-labelledby="sh"><div class="sh"><h2 id="sh">${T.sauces[L]}</h2><span class="altlbl">${alt(T.sauces)}</span></div><p class="sub">${T.sbTag[L]}</p><div class="cups">${list.map(([it,i],k)=>`<button class="cup" type="button" style="--k:${k}" data-item="${i}"><span class="disc"><img src="assets/sauces/${it.img}.webp" width="600" height="600" alt="${esc(it.n[L])}" loading="lazy">${bestTag(it)}</span><span class="nm">${esc((it.sn||it.n)[L])}</span>${plate(T.price[L],it.p)}</button>`).join("")}</div></section>`;
 
 /* screens */
-function homeHTML(){
-  const rows=CATS.map((c,k)=>{
-    const list=itemsOf(c.id),main=list.filter(([it])=>!it.s).length,sx=list.some(([it])=>it.s);
-    return `<button class="row" type="button" data-go="${c.id}" style="--k:${k}"><span class="ic">${ICONS[c.id]||""}</span><span class="rt"><span class="nm">${esc(c.n[L])}</span><span class="alt">${esc(alt(c.n))}</span></span><span class="cnt">${main} ${T.items[L]}${sx?" "+T.sauces3[L]:""}</span>${CHEV}</button>`;
-  }).join("")+`<button class="row jm" type="button" data-go="dubai" style="--k:${CATS.length}"><span class="ic">${PIN}</span><span class="rt"><span class="nm">${T.jmRow[L]}</span></span><span class="cnt">${T.allYear[L]}</span>${CHEV}</button>`;
-  return `<div class="home"><div class="hero"><img class="bg" src="assets/hero/liwa-dunes.webp" srcset="assets/hero/liwa-dunes-720.webp 720w, assets/hero/liwa-dunes.webp 1152w" sizes="(min-width:900px) 1116px, 100vw" width="1152" height="2048" alt="" fetchpriority="high"><img class="badge" src="assets/brand/hatab.webp" width="640" height="640" alt="عالحطب يحلى الطلب"><div class="t"><h1 id="vt" tabindex="-1">${T.inLiwa[L]}</h1><span class="alt">${alt(T.inLiwa)}</span></div></div>
-<div class="sadu" aria-hidden="true"></div>
-<div class="crave"><h2>${T.crave[L]}</h2><span class="altlbl">${alt(T.menuLbl)}</span></div>
-<nav class="rows" aria-label="${T.cats[L]}">${rows}</nav>${foot()}</div>`;
-}
 function catHTML(id){
   const c=catOf(id),list=itemsOf(id),main=list.filter(([it])=>!it.s),sx=list.filter(([it])=>it.s);
   return `<header class="vh"><div class="ttl"><h1 id="vt" tabindex="-1">${esc(c.n[L])}</h1><span class="altlbl">${esc(alt(c.n))}</span></div><p>${esc(c.t[L])}</p></header>${chips(id)}<div class="sadu thin" aria-hidden="true"></div>
@@ -402,41 +392,42 @@ function dubaiHTML(){
 <section class="jcard" aria-labelledby="jh"><img class="lg" src="assets/brand/bh-logo.webp" width="480" height="401" alt="Burger Hunch">
 <h2 id="jh"><span>${T.dx1[L]}</span><span>${T.dx2[L]}</span></h2><p>${T.dxP[L]}</p><p class="addr">${PIN}<span>${T.dxAddr[L]}</span></p>
 <div class="btns"><a class="btn pri" href="${MAP}" target="_blank" rel="noopener">${PIN}${T.dxDir[L]}</a><a class="btn" href="tel:+97143499614">${T.dxCall[L]}</a><a class="btn" href="https://www.instagram.com/burgerhunch.x.molt/" target="_blank" rel="noopener">Instagram</a></div></section>
-${nextBtn("home")}${foot()}`;
+${nextBtn(HOME)}${foot()}`;
 }
 
 /* navigation: one screen at a time; the phone's back button walks back */
 let view=null,homeY=0,openIdx=null;
 const app=$("#app");
 function show(v,{dir=0,instant=false,keepY=false}={}){
-  if(!VIEWS.includes(v))v="home";
-  if(view==="home")homeY=scrollY;
+  if(!VIEWS.includes(v))v=HOME;
+  if(view===HOME)homeY=scrollY;
   view=v;
-  app.innerHTML=v==="home"?homeHTML():v==="dubai"?dubaiHTML():catHTML(v);
+  app.innerHTML=v==="dubai"?dubaiHTML():catHTML(v);
   app.dataset.v=v;
-  $("#back").hidden=v==="home";
-  document.title=v==="home"?"Burger Hunch in Liwa | Menu":`${v==="dubai"?T.jumeirah[L]:catOf(v).n[L]} | Burger Hunch Liwa`;
+  $("#back").hidden=v===HOME;
+  document.title=v===HOME?"Burger Hunch in Liwa | Menu":`${v==="dubai"?T.jumeirah[L]:catOf(v).n[L]} | Burger Hunch Liwa`;
   if(!instant&&!RM){app.classList.remove("in","fwd","bwd");void app.offsetWidth;app.classList.add("in",dir<0?"bwd":"fwd")}
-  if(!keepY)scrollTo(0,v==="home"&&dir<0?homeY:0);
+  if(!keepY)scrollTo(0,v===HOME&&dir<0?homeY:0);
   const on=$(".chip.on");if(on){const box=on.parentElement,r=on.getBoundingClientRect(),c=box.getBoundingClientRect();box.scrollLeft+=(r.left+r.width/2)-(c.left+c.width/2)}
   if(!instant){const h=$("#vt");h&&h.focus({preventScroll:true})}
   lift();
 }
 function parseHash(){
   const h=decodeURIComponent(location.hash.slice(1));
-  if(!h||h==="tablet")return {v:"home",item:null};
+  if(!h||h==="tablet")return {v:HOME,item:null};
   const [v,img]=h.split("/");
   const idx=img?ITEMS.findIndex(it=>it.img===img):-1;
-  return {v:VIEWS.includes(v)?v:"home",item:idx>=0?idx:null};
+  return {v:VIEWS.includes(v)?v:HOME,item:idx>=0?idx:null};
 }
 function go(v,{swap=false,back=false}={}){
-  const dir=back||v==="home"?-1:VIEWS.indexOf(v)>=VIEWS.indexOf(view)?1:-1;
+  if(v===view&&!back){scrollTo({top:0,behavior:RM?"auto":"smooth"});return}
+  const dir=back||v===HOME?-1:VIEWS.indexOf(v)>=VIEWS.indexOf(view)?1:-1;
   if(HIST){
     const st=history.state||{};
-    if(v==="home"){
+    if(v===HOME){
       if(st.fromHome&&!st.item){history.back();return}
-      history.replaceState({v:"home"},"",location.pathname+location.search);
-    }else if(view==="home"&&!swap){history.pushState({v,fromHome:true},"","#"+v)}
+      history.replaceState({v:HOME},"",location.pathname+location.search);
+    }else if(view===HOME){history.pushState({v,fromHome:true},"","#"+v)}
     else history.replaceState({v,fromHome:!!st.fromHome},"","#"+v);
   }
   show(v,{dir});
@@ -453,15 +444,15 @@ document.addEventListener("click",e=>{
   const it=e.target.closest("[data-item]");
   if(it){openItem(+it.dataset.item,{src:it.querySelector(".ph img,.disc img")})}
 });
-$("#back").addEventListener("click",()=>go("home",{back:true}));
+$("#back").addEventListener("click",()=>go(HOME,{back:true}));
 $(".skip").addEventListener("click",e=>{e.preventDefault();app.focus()});
 /* swipe sideways on a category screen to move between categories */
 let sx0=null,sy0=0;
-addEventListener("touchstart",e=>{sx0=null;if(view==="home"||e.touches.length!==1||dlg.open||!e.target.closest("#app")||e.target.closest(".chips"))return;sx0=e.touches[0].clientX;sy0=e.touches[0].clientY},{passive:true});
+addEventListener("touchstart",e=>{sx0=null;if(e.touches.length!==1||dlg.open||!e.target.closest("#app")||e.target.closest(".chips"))return;sx0=e.touches[0].clientX;sy0=e.touches[0].clientY},{passive:true});
 addEventListener("touchend",e=>{
   if(sx0===null)return;const t=e.changedTouches[0],dx=t.clientX-sx0,dy=t.clientY-sy0;sx0=null;
   if(Math.abs(dx)<70||Math.abs(dy)>Math.abs(dx)*.6)return;
-  const ring=VIEWS.slice(1),i=ring.indexOf(view),step=((dx<0)!==!!L)?1:-1;
+  const ring=VIEWS,i=ring.indexOf(view),step=((dx<0)!==!!L)?1:-1;
   go(ring[(i+step+ring.length)%ring.length],{swap:true});
 },{passive:true});
 /* hairline under the bar once the page scrolls */
@@ -532,16 +523,16 @@ function curtain(first){
 let seenSplash=false;try{seenSplash=sessionStorage.getItem("bhl-splash")==="1";sessionStorage.setItem("bhl-splash","1")}catch(e){}
 applyLang();
 const start=parseHash();
-if(HIST)history.replaceState({v:start.v,fromHome:false},"",start.v==="home"?location.pathname+location.search:"#"+start.v);
+if(HIST)history.replaceState({v:start.v,fromHome:false},"",start.v===HOME?location.pathname+location.search:"#"+start.v);
 show(start.v,{instant:true});
 if(start.item!==null)openItem(start.item,{push:HIST});
 if(seenSplash&&!TABLET){splash.hidden=true;startHero()}else curtain(true);
 setTimeout(startHero,3600);
 
-/* restaurant tablets: open with #tablet; after 2 idle minutes the menu goes back home for the next guest */
+/* restaurant tablets: open with #tablet; after 2 idle minutes the menu goes back to Burgers for the next guest */
 if(TABLET){
   let idle;const reset=()=>{clearTimeout(idle);idle=setTimeout(()=>{
-    if(dlg.open)dlg.close();openIdx=null;show("home",{instant:true});scrollTo(0,0);
+    if(dlg.open)dlg.close();openIdx=null;show(HOME,{instant:true});scrollTo(0,0);
     document.body.classList.remove("ready");started=false;curtain(false);
   },120000)};
   ["pointerdown","keydown","scroll","touchstart"].forEach(ev=>addEventListener(ev,reset,{passive:true}));reset();
