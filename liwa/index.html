@@ -8,6 +8,7 @@
 <meta name="description" content="Burger Hunch food truck menu in Liwa. Burgers grilled over firewood, fries, bites and cold drinks. Visit us all year in Jumeirah, Dubai.">
 <script>document.documentElement.classList.add("js")</script>
 <link rel="preload" href="assets/fonts/rakkas-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/hero/liwa-dunes-720.webp" as="image" media="(max-width:899px)">
 <style>
 /*
 VOICE   Desert night, warm and short. The Burger Hunch truck at the Liwa season, browsed by QR at the window.
@@ -15,8 +16,9 @@ IDEA    "Juna night × dunes": the black-and-beige night of «جونا ليوا�
         carrying the dune photo hero, the product cards and the race-number price plates.
 COLOUR  Night #100C09 dominant, beige #F3DEBF text, sand #B9A185 for quiet text, ember #FF7A1A accent only.
 TYPE    Rakkas for Arabic display, Barlow Semi Condensed 800 for English display, Readex Pro for reading.
-LAYOUT  Opens straight on Burgers (14 Dec 2026: the home screen with the category buttons was removed);
-        one screen per category with chips on top (cards, plates, next)
+LAYOUT  Home = photo hero + Sadu band, then the category chips and the Burgers cards right under it
+        (14 Dec 2026: the category buttons were replaced by chips + burgers); one screen per other category
+        (chips, cards, plates, next)
         → Jumeirah screen; a dish opens as a sheet. The phone's back button walks back through them.
 */
 @font-face{font-family:"BSC";font-weight:800;font-display:swap;src:url(assets/fonts/barlow-semi-condensed-800.woff2) format("woff2")}
@@ -382,6 +384,12 @@ const foot=()=>`<footer class="foot"><img src="assets/brand/hatab.webp" width="6
 const sauces=list=>`<section class="sauces" aria-labelledby="sh"><div class="sh"><h2 id="sh">${T.sauces[L]}</h2><span class="altlbl">${alt(T.sauces)}</span></div><p class="sub">${T.sbTag[L]}</p><div class="cups">${list.map(([it,i],k)=>`<button class="cup" type="button" style="--k:${k}" data-item="${i}"><span class="disc"><img src="assets/sauces/${it.img}.webp" width="600" height="600" alt="${esc(it.n[L])}" loading="lazy">${bestTag(it)}</span><span class="nm">${esc((it.sn||it.n)[L])}</span>${plate(T.price[L],it.p)}</button>`).join("")}</div></section>`;
 
 /* screens */
+function homeHTML(){
+  const list=itemsOf(HOME),main=list.filter(([it])=>!it.s),sx=list.filter(([it])=>it.s);
+  return `<div class="home"><div class="hero"><img class="bg" src="assets/hero/liwa-dunes.webp" srcset="assets/hero/liwa-dunes-720.webp 720w, assets/hero/liwa-dunes.webp 1152w" sizes="(min-width:900px) 1116px, 100vw" width="1152" height="2048" alt="" fetchpriority="high"><img class="badge" src="assets/brand/hatab.webp" width="640" height="640" alt="عالحطب يحلى الطلب"><div class="t"><h1 id="vt" tabindex="-1">${T.inLiwa[L]}</h1><span class="alt">${alt(T.inLiwa)}</span></div></div>
+<div class="sadu" aria-hidden="true"></div>
+${chips(HOME)}<div class="grid">${main.map(([it,i],k)=>card(it,i,k)).join("")}</div>${sx.length?sauces(sx):""}${nextBtn(VIEWS[1])}${foot()}</div>`;
+}
 function catHTML(id){
   const c=catOf(id),list=itemsOf(id),main=list.filter(([it])=>!it.s),sx=list.filter(([it])=>it.s);
   return `<header class="vh"><div class="ttl"><h1 id="vt" tabindex="-1">${esc(c.n[L])}</h1><span class="altlbl">${esc(alt(c.n))}</span></div><p>${esc(c.t[L])}</p></header>${chips(id)}<div class="sadu thin" aria-hidden="true"></div>
@@ -402,7 +410,7 @@ function show(v,{dir=0,instant=false,keepY=false}={}){
   if(!VIEWS.includes(v))v=HOME;
   if(view===HOME)homeY=scrollY;
   view=v;
-  app.innerHTML=v==="dubai"?dubaiHTML():catHTML(v);
+  app.innerHTML=v===HOME?homeHTML():v==="dubai"?dubaiHTML():catHTML(v);
   app.dataset.v=v;
   $("#back").hidden=v===HOME;
   document.title=v===HOME?"Burger Hunch in Liwa | Menu":`${v==="dubai"?T.jumeirah[L]:catOf(v).n[L]} | Burger Hunch Liwa`;
