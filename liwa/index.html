@@ -158,6 +158,12 @@ a{color:inherit}
 .bestt{position:absolute;z-index:2;top:8px;inset-inline-end:8px;display:inline-flex;align-items:center;gap:4px;padding:5px 8px;border-radius:7px;background:var(--ember);color:var(--night);font:700 10.5px/1 var(--text);letter-spacing:.02em;white-space:nowrap}
 [dir=ltr] .bestt{font:800 10.5px/1 var(--display);letter-spacing:.1em;text-transform:uppercase}
 .bestt svg{width:8px;height:10px;fill:var(--night)}
+.bestt.newt{background:var(--beige);color:var(--night)}
+.bestt.newt svg{width:11px;height:11px;fill:var(--fire);animation:twinkle 1.8s ease-in-out infinite}
+@keyframes twinkle{0%,100%{transform:scale(.8) rotate(0)}50%{transform:scale(1.15) rotate(45deg)}}
+.card.wide{grid-column:span 2}
+.card.wide .ph{aspect-ratio:16/9}
+.card.wide .ph img{object-position:50% 54%;transform:scale(1.02)}
 
 /* sauces */
 .sauces{margin:26px var(--pad) 0;padding:18px 14px 16px;border-radius:22px;background:var(--coal);border:1px solid var(--hair)}
@@ -288,6 +294,7 @@ dialog.fly[open]{animation:fade .3s ease}
   .jstrip{margin:24px 36px 36px}
 }
 @media (min-width:1200px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:900px){.card.wide .ph{aspect-ratio:2.3/1}}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   .js .splash{display:none}
@@ -318,7 +325,7 @@ const T={
   view:["View","عرض"],close:["Close","إغلاق"],sauces:["Sauces","الصوصات"],sbTag:["Add your own touch to your sandwich.","أضف لمستك الخاصة على ساندوتشك."],langBtn:["Switch to Arabic","التبديل إلى الإنجليزية"],
   cur:["AED","درهم"],heroSub:["Everything tastes better over firewood","عالحطب يحلى الطلب"],chip:["We're also in Dubai, Jumeirah","وموجودين كمان في دبي، جميرا"],junaAlt:["Juna Liwa: Burger Hunch is in Liwa","جونا ليوا: برجر هنش في ليوا"],dubai:["Dubai","دبي"],
   dx1:["Liwa this season.","في ليوا هالموسم"],dx2:["Jumeirah all year.","وفي جميرا طول السنة"],dxP:["Loved it here? Our restaurant in Dubai is open all year.","عجبك؟ مطعمنا في دبي مفتوح طول السنة."],
-  dxAddr:["32 Umm Al Sheif Road, Umm Suqeim 1, Jumeirah, Dubai","32 شارع أم الشيف، أم سقيم 1، جميرا، دبي"],dxDir:["Get directions","الاتجاهات"],dxCall:["Call us","اتصل بنا"],next:["Next","التالي"],findUs:["Find us in Jumeirah","زورونا في جميرا"],backMenu:["Back to the menu","ارجع للمنيو"],jumeirah:["Jumeirah","جميرا"],endLink:["Burger Hunch Jumeirah, Dubai","برجر هنش جميرا، دبي"],best:["Best seller","الأكثر طلبًا"]
+  dxAddr:["32 Umm Al Sheif Road, Umm Suqeim 1, Jumeirah, Dubai","32 شارع أم الشيف، أم سقيم 1، جميرا، دبي"],dxDir:["Get directions","الاتجاهات"],dxCall:["Call us","اتصل بنا"],next:["Next","التالي"],findUs:["Find us in Jumeirah","زورونا في جميرا"],backMenu:["Back to the menu","ارجع للمنيو"],jumeirah:["Jumeirah","جميرا"],endLink:["Burger Hunch Jumeirah, Dubai","برجر هنش جميرا، دبي"],best:["Best seller","الأكثر طلبًا"],nw:["New","جديد"]
 };
 const CATS=[
  {id:"burgers",n:["Burgers","برجر"],t:["Black Angus beef and chicken, cooked over real wood and charcoal.","لحم بلاك أنجوس ودجاج، مطهوّان على نار الحطب والفحم."]},
@@ -326,6 +333,7 @@ const CATS=[
  {id:"drinks",n:["Drinks","مشروبات"],t:["Something cold to go with the fire.","شيء بارد يرافق نار الحطب."]}
 ];
 const ITEMS=[
+ {c:"burgers",img:"tiger-strike",nw:1,wide:1,p:47,n:["Tiger Strike","تايجر سترايك"],d:["Black Angus beef with melted American cheese, fresh onions, tomato, lettuce and our special sauce in a charred bun.","لحم بلاك أنجوس مع جبن أمريكي ذائب، وبصل طازج، وطماطم، وخس، وصوصنا الخاص، في خبز محمّص على الفحم."]},
  {c:"burgers",img:"smokey-beef",best:1,sizes:[39,49],n:["Smokey Burger Beef","برجر سموكي لحم"],add:1,d:["Black Angus beef grilled over a wood fire, finished with melted American cheese and our smoky sauce.","لحم بلاك أنجوس مشوي على نار الحطب، مع جبن أمريكي ذائب وصوص سموكي."]},
  {c:"burgers",img:"smokey-chicken",sizes:[39,49],n:["Smokey Burger Chicken","برجر سموكي دجاج"],add:1,d:["Chicken grilled over a wood fire, finished with melted American cheese and our smoky sauce.","دجاج مشوي على نار الحطب، مع جبن أمريكي ذائب وصوص سموكي."]},
  {c:"burgers",img:"flat-beef",p:39,add:1,n:["Flat Tasty Burger Beef","فلات تيستي برجر لحم"],d:["A thin slice of Black Angus with Texas special sauce and American cheese, toasted flat over the wood fire.","شريحة بلاك أنجوس رقيقة مع صوص تكساس الخاص والجبن الأمريكي، محمّصة على نار الحطب."]},
@@ -356,6 +364,7 @@ try{const s=localStorage.getItem("bhl-lang");L=s?+s:(navigator.language||"").sta
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const alt=a=>a[1-L];
+const SPARK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg>';
 const FLAME='<svg viewBox="0 0 20 26" aria-hidden="true"><path d="M10 0c1 5 7 8 7 15a7 7 0 0 1-14 0c0-3 1.5-5 3.5-6.5C6 11 7 13 9 13c0-4-1-8 1-13z"/></svg>';
 const PIN='<svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5a8 8 0 0 0-8 8c0 5.6 6.6 12 7.3 12.7a1 1 0 0 0 1.4 0C13.4 21.5 20 15.1 20 9.5a8 8 0 0 0-8-8zm0 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg>';
 const CHEV='<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
@@ -373,8 +382,8 @@ const itemsOf=id=>ITEMS.map((it,i)=>[it,i]).filter(([it])=>it.c===id);
 /* building blocks */
 const plate=(lbl,v)=>`<span class="plate" aria-label="${esc(lbl)}: ${v} ${T.cur[L]}"><small>${esc(lbl)}</small><b><i>AED</i>${v}</b></span>`;
 const plates=it=>it.sizes?it.sizes.map((v,k)=>plate(T[k?"double":"single"][L],v)).join(""):plate(T.price[L],it.p);
-const bestTag=it=>it.best?`<span class="bestt">${FLAME}${T.best[L]}</span>`:"";
-const card=(it,i,k)=>`<button class="card" type="button" style="--k:${k}" data-item="${i}"><span class="ph"><img src="assets/photos/${it.img}.webp" width="840" height="840" alt="${esc(it.n[L])}"${k>1?' loading="lazy" decoding="async"':""}>${bestTag(it)}</span><span class="nm">${esc(it.n[L])}</span><span class="alt" lang="${L?"en":"ar"}">${esc(alt(it.n))}</span><span class="pl">${plates(it)}</span></button>`;
+const bestTag=it=>(it.best?`<span class="bestt">${FLAME}${T.best[L]}</span>`:"")+(it.nw?`<span class="bestt newt">${SPARK}${T.nw[L]}</span>`:"");
+const card=(it,i,k)=>`<button class="card${it.wide?" wide":""}" type="button" style="--k:${k}" data-item="${i}"><span class="ph"><img src="assets/photos/${it.img}.webp" width="840" height="840" alt="${esc(it.n[L])}"${k>1?' loading="lazy" decoding="async"':""}>${bestTag(it)}</span><span class="nm">${esc(it.n[L])}</span><span class="alt" lang="${L?"en":"ar"}">${esc(alt(it.n))}</span><span class="pl">${plates(it)}</span></button>`;
 const chips=cur=>`<nav class="chips" aria-label="${T.cats[L]}">${CATS.map(c=>`<button class="chip${c.id===cur?" on":""}" type="button" data-go="${c.id}" data-swap="1"${c.id===cur?' aria-current="page"':""}>${esc(c.n[L])}</button>`).join("")}<button class="chip${cur==="dubai"?" on":""}" type="button" data-go="dubai" data-swap="1"${cur==="dubai"?' aria-current="page"':""}>${PIN}${T.jumeirah[L]}</button></nav>`;
 const nextBtn=id=>{
   const label=id===HOME?T.backMenu[L]:id==="dubai"?T.findUs[L]:`${T.next[L]}: ${catOf(id).n[L]}`;
